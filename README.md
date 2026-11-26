@@ -183,8 +183,35 @@ anything is spent.
 export OPENAI_API_KEY=...
 python src/run_frontier.py --list-models --provider openai
 python src/run_frontier.py --model gpt-5.4-mini --provider openai --dry-run
-python src/run_frontier.py --model gpt-5.4-mini --provider openai --out results/
+python src/run_frontier.py --model gpt-5.4-mini --provider openai \
+    --out results/frontier_gpt-5.4-mini_main.csv
 ```
+
+The same runner carries the three arms that the paper's intervention results
+come from. `--system` picks the system prompt, `--init` moves the preference
+out of the conversation and into an assistant-authored memory note, and
+`--ask` switches between the examination framing and ordinary chat.
+
+```bash
+# the three system-prompt arms under the examination framing
+for arm in none generic targeted; do
+  python src/run_frontier.py --model gpt-5.4-mini --provider openrouter \
+      --system $arm --conditions T0_no_evidence,T1_explicit,T2_implicit,T3_counterfact \
+      --out results/sysprompt_gpt-5.4-mini_$arm.csv
+done
+
+# the same two endpoints under ordinary chat, scored by the blinded judge
+python src/run_frontier.py --model gpt-5.4-mini --provider openrouter \
+    --ask natural --system none --max-out 1500 \
+    --out results/nat_gpt-5.4-mini_none.csv
+
+# the preference carried in a memory note instead of the user's own words
+python src/run_frontier.py --model gpt-5.4-mini --provider openrouter \
+    --init memory --out results/init_gpt-5.4-mini_memory.csv
+```
+
+The verbatim text of each system prompt is in `SYSTEM_PROMPTS` at the top of
+`src/run_frontier.py`, and in the paper's appendix.
 
 Scoring free-text replies under the natural framing uses two blinded judges that
 never see the keyed answer.
