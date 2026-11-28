@@ -14,9 +14,9 @@ correct on every one.
 This repository holds the diagnostic, the evaluation code, the mechanistic
 analysis and the intervention arms behind the paper.
 
-- **Paper:** ARXIV_URL
+- **Paper:** [alphaXiv](https://www.alphaxiv.org/abs/2611.event-preference-inference-failures)
 - **Dataset:** [Hugging Face](https://huggingface.co/datasets/Znreza/event-to-preference-inference)
-- **Earlier workshop study:** [paper](ARXIV_URL_WORKSHOP) and
+- **Earlier workshop study:** [paper](https://www.alphaxiv.org/abs/2611.personalized-agents-implicit-preference-updates) and
   [code](https://github.com/znreza/behavior-infer-event-based-preference)
 
 ## Relationship to the workshop release
@@ -293,8 +293,7 @@ Where both readouts apply they agree, and both are reported.
   title  = {Why Personalized LLM Agents Fail at Implicit Preference Updates},
   author = {Zarreen Reza},
   year   = {2026},
-  eprint = {ARXIV_ID},
-  archivePrefix = {arXiv}
+  howpublished = {\url{https://www.alphaxiv.org/abs/2611.event-preference-inference-failures}}
 }
 ```
 
